@@ -1,0 +1,1049 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DPS Creation | Video Editor Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #ffffff;
+      --surface: #faf7ff;
+      --card: #ffffff;
+      --border: #ede6f7;
+      --text: #1a102b;
+      --muted: #615575;
+      --red: #e11d48;
+      --red-soft: rgba(225, 29, 72, 0.1);
+      --purple: #7c3aed;
+      --purple-dark: #4c1d95;
+      --purple-soft: rgba(124, 58, 237, 0.1);
+      --gradient: linear-gradient(135deg, #e11d48 0%, #7c3aed 100%);
+      --shadow: 0 12px 32px rgba(76, 29, 149, 0.08);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Outfit', sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* Navbar */
+    header {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      z-index: 1000;
+    }
+
+    .nav-container {
+      max-width: 1140px;
+      margin: auto;
+      padding: 14px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 1.45rem;
+      font-weight: 800;
+      text-decoration: none;
+      color: var(--text);
+      letter-spacing: -0.3px;
+    }
+
+    .logo span {
+      background: var(--gradient);
+     -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    nav {
+      display: flex;
+      gap: 24px;
+      align-items: center;
+    }
+
+    nav a {
+      color: var(--muted);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: color 0.25s;
+    }
+
+    nav a:hover {
+      color: var(--red);
+    }
+
+    .nav-cta {
+      background: var(--gradient);
+      color: #ffffff !important;
+      padding: 9px 18px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+    }
+
+    .menu-btn {
+      display: none;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--purple-dark);
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 1.2rem;
+      cursor: pointer;
+    }
+
+    /* Hero Section */
+    .hero {
+      padding: 120px 20px 68px;
+      background:
+        radial-gradient(circle at 12% 18%, rgba(225, 29, 72, 0.1), transparent 36%),
+        radial-gradient(circle at 88% 22%, rgba(124, 58, 237, 0.12), transparent 40%),
+        var(--bg);
+      text-align: center;
+    }
+
+    .hero-inner {
+      max-width: 780px;
+      margin: auto;
+    }
+
+    /* Profile Picture Frame */
+    .avatar-wrap {
+      width: 146px;
+      height: 146px;
+      margin: 0 auto 20px;
+      padding: 4px;
+      border-radius: 50%;
+      background: var(--gradient);
+      box-shadow: 0 14px 32px rgba(225, 29, 72, 0.28);
+    }
+
+    .avatar-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background: #ffffff;
+      padding: 3px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .avatar-inner img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+      display: block;
+    }
+
+    .avatar-fallback {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background: var(--gradient);
+      color: #ffffff;
+      font-size: 2rem;
+      font-weight: 800;
+      display: none;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .handle-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 16px;
+      border-radius: 999px;
+      background: var(--purple-soft);
+      border: 1px solid rgba(124, 58, 237, 0.25);
+      color: var(--purple-dark);
+      font-size: 0.88rem;
+      font-weight: 700;
+      margin-bottom: 18px;
+      text-decoration: none;
+    }
+
+    .handle-pill .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--red);
+    }
+
+    .hero h1 {
+      font-size: clamp(2.1rem, 5.5vw, 3.7rem);
+      font-weight: 800;
+      line-height: 1.15;
+      margin-bottom: 16px;
+      color: var(--text);
+    }
+
+    .gradient-text {
+      background: var(--gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 1.05rem;
+      max-width: 600px;
+      margin: 0 auto 28px;
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      padding: 13px 24px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: transform 0.25s, box-shadow 0.25s;
+      cursor: pointer;
+      border: none;
+      font-family: inherit;
+    }
+
+    .btn-primary {
+      background: var(--gradient);
+      color: #ffffff;
+      box-shadow: 0 8px 22px rgba(225, 29, 72, 0.25);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 26px rgba(124, 58, 237, 0.3);
+    }
+
+    .btn-purple-outline {
+      background: #ffffff;
+      color: var(--purple-dark);
+      border: 2px solid var(--purple);
+    }
+
+    .btn-purple-outline:hover {
+      background: var(--purple-soft);
+      transform: translateY(-2px);
+    }
+
+    .btn-red-outline {
+      background: #ffffff;
+      color: var(--red);
+      border: 2px solid var(--red);
+    }
+
+    .btn-red-outline:hover {
+      background: var(--red-soft);
+      transform: translateY(-2px);
+    }
+
+    /* Stats */
+    .stats {
+      max-width: 920px;
+      margin: 10px auto 40px;
+      padding: 0 20px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 16px;
+    }
+
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      text-align: center;
+    }
+
+    .stat-card h3 {
+      font-size: 1.9rem;
+      font-weight: 800;
+      background: var(--gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .stat-card p {
+      color: var(--muted);
+      font-size: 0.9rem;
+      font-weight: 500;
+    }
+
+    /* Sections */
+    section {
+      max-width: 1140px;
+      margin: auto;
+      padding: 68px 20px;
+    }
+
+    .section-tint {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      max-width: 100%;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 34px;
+    }
+
+    .section-title span {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: var(--red);
+      margin-bottom: 6px;
+    }
+
+    .section-title h2 {
+      font-size: clamp(1.7rem, 4vw, 2.3rem);
+      font-weight: 800;
+      color: var(--text);
+      margin-bottom: 8px;
+    }
+
+    .section-title p {
+      color: var(--muted);
+      max-width: 560px;
+      margin: auto;
+    }
+
+    /* Filter Buttons */
+    .filters {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 30px;
+    }
+
+    .filter-btn {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      color: var(--muted);
+      padding: 8px 18px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.88rem;
+      transition: all 0.25s;
+    }
+
+    .filter-btn.active,
+    .filter-btn:hover {
+      background: var(--gradient);
+      color: #ffffff;
+      border-color: transparent;
+    }
+
+    /* 4-Video Portfolio Grid */
+    .video-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(255px, 1fr));
+      gap: 22px;
+    }
+
+    .video-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.25s, border-color 0.25s;
+    }
+
+    .video-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--purple);
+    }
+
+    .video-frame {
+      width: 100%;
+      aspect-ratio: 9 / 16;
+      max-height: 450px;
+      background: #140b24;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .video-frame video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      background: #140b24;
+      display: block;
+    }
+
+    .video-badge {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: rgba(26, 16, 43, 0.82);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: #ffffff;
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .video-body {
+      padding: 18px;
+      flex-grow: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .video-tag {
+      display: inline-block;
+      width: fit-content;
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--purple);
+      background: var(--purple-soft);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .video-body h3 {
+      font-size: 1.08rem;
+      margin-bottom: 6px;
+      color: var(--text);
+    }
+
+    .video-body p {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    .video-link {
+      font-weight: 700;
+      font-size: 0.88rem;
+      color: var(--red);
+      text-decoration: none;
+    }
+
+    .video-link:hover {
+      text-decoration: underline;
+    }
+
+    /* Services */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+    }
+
+    .service-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 26px;
+      box-shadow: var(--shadow);
+      border-top: 4px solid var(--purple);
+    }
+
+    .service-card:nth-child(2) {
+      border-top-color: var(--red);
+    }
+
+    .service-card h3 {
+      font-size: 1.15rem;
+      margin-bottom: 8px;
+      color: var(--text);
+    }
+
+    .service-card p {
+      color: var(--muted);
+      font-size: 0.93rem;
+    }
+
+    /* Skills */
+    .skills-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 10px;
+    }
+
+    .skill-pill {
+      background: #ffffff;
+      border: 1.5px solid var(--border);
+      color: var(--purple-dark);
+      padding: 10px 18px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      box-shadow: 0 4px 14px rgba(76, 29, 149, 0.05);
+    }
+
+    /* Contact & WhatsApp Form */
+    .contact-wrapper {
+      display: grid;
+      grid-template-columns: 1fr 1.25fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    .contact-info {
+      background: var(--gradient);
+      color: #ffffff;
+      border-radius: 22px;
+      padding: 32px 26px;
+      box-shadow: 0 14px 30px rgba(124, 58, 237, 0.22);
+    }
+
+    .contact-info h3 {
+      font-size: 1.55rem;
+      margin-bottom: 10px;
+    }
+
+    .contact-info p {
+      opacity: 0.92;
+      font-size: 0.96rem;
+      margin-bottom: 24px;
+    }
+
+    .direct-links {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .direct-btn {
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      color: #ffffff;
+      padding: 13px 16px;
+      border-radius: 12px;
+      text-decoration: none;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: background 0.25s;
+    }
+
+    .direct-btn:hover {
+      background: rgba(255, 255, 255, 0.26);
+    }
+
+    .contact-form-box {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 30px 26px;
+      box-shadow: var(--shadow);
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 13px 15px;
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.95rem;
+      outline: none;
+      transition: border-color 0.25s, background 0.25s;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color: var(--purple);
+      background: #ffffff;
+    }
+
+    .submit-btn {
+      width: 100%;
+      padding: 14px;
+      font-size: 1rem;
+    }
+
+    /* Floating Quick Buttons */
+    .floating-actions {
+      position: fixed;
+      bottom: 18px;
+      right: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      z-index: 999;
+    }
+
+    .float-btn {
+      padding: 11px 16px;
+      border-radius: 999px;
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 0.85rem;
+      text-decoration: none;
+      box-shadow: 0 8px 20px rgba(26, 16, 43, 0.2);
+      transition: transform 0.25s;
+      text-align: center;
+    }
+
+    .float-btn:hover {
+      transform: scale(1.04);
+    }
+
+    .float-ig {
+      background: var(--gradient);
+    }
+
+    .float-wa {
+      background: #16a34a;
+    }
+
+    footer {
+      text-align: center;
+      padding: 28px 20px;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 780px) {
+      .menu-btn {
+        display: block;
+      }
+
+      nav {
+        display: none;
+        position: absolute;
+        top: 64px;
+        left: 0;
+        width: 100%;
+        background: #ffffff;
+        flex-direction: column;
+        padding: 20px;
+        border-bottom: 1px solid var(--border);
+        box-shadow: var(--shadow);
+      }
+
+      nav.show {
+        display: flex;
+      }
+
+      .contact-wrapper {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <header>
+    <div class="nav-container">
+      <a href="#" class="logo">DPS<span>Creation</span></a>
+      <button class="menu-btn" id="menuBtn" aria-label="Toggle Menu">☰</button>
+      <nav id="navMenu">
+        <a href="#portfolio">Portfolio</a>
+        <a href="#services">Services</a>
+        <a href="#skills">Skills</a>
+        <a href="#contact">Contact</a>
+        <a href="https://ig.me/m/dps_creation10" target="_blank" class="nav-cta">DM on Instagram</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO SECTION -->
+  <div class="hero">
+    <div class="hero-inner">
+      <div class="avatar-wrap">
+        <div class="avatar-inner">
+          <img id="profileImg" src="1000027688.jpg" alt="DPS Creation Profile Picture" />
+          <div id="avatarFallback" class="avatar-fallback">DPS</div>
+        </div>
+      </div>
+
+      <a href="https://www.instagram.com/dps_creation10?dmpr=bjdiM3AxbTlxNDZ5" target="_blank" class="handle-pill">
+        <span class="dot"></span> @dps_creation10 • Professional Video Editor
+      </a>
+
+      <h1>Scroll-Stopping <span class="gradient-text">Reels, Shorts</span> & Motion Edits</h1>
+      <p>I help creators and brands grow with high-retention Instagram Reels, YouTube Shorts, kinetic typography, and AI-powered editing workflows.</p>
+
+      <div class="btn-group">
+        <a href="#contact" class="btn btn-primary">Book an Edit (WhatsApp)</a>
+        <a href="https://ig.me/m/dps_creation10" target="_blank" class="btn btn-red-outline">Direct Instagram DM</a>
+        <a href="#portfolio" class="btn btn-purple-outline">Watch My Videos</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- STATS -->
+  <div class="stats">
+    <div class="stat-card">
+      <h3>50+</h3>
+      <p>Videos Edited</p>
+    </div>
+    <div class="stat-card">
+      <h3>24-48h</h3>
+      <p>Fast Turnaround</p>
+    </div>
+    <div class="stat-card">
+      <h3>100%</h3>
+      <p>Retention Focused</p>
+    </div>
+  </div>
+
+  <!-- PORTFOLIO SECTION (YOUR 4 UPLOADED VIDEOS) -->
+  <section id="portfolio">
+    <div class="section-title">
+      <span>Featured Work</span>
+      <h2>My Recent Edits</h2>
+      <p>Watch my latest high-retention reels, AI editing tutorials, and creator branding videos.</p>
+    </div>
+
+    <div class="filters">
+      <button class="filter-btn active" data-filter="all">All Edits</button>
+      <button class="filter-btn" data-filter="reels">Reels & Scripts</button>
+      <button class="filter-btn" data-filter="ai">AI Workflows</button>
+      <button class="filter-btn" data-filter="design">Design & Covers</button>
+    </div>
+
+    <div class="video-grid" id="videoGrid">
+      <!-- VIDEO 1: 1000023390.mp4 -->
+      <div class="video-card" data-category="reels">
+        <div class="video-frame">
+          <span class="video-badge">01 • 1:01</span>
+          <video class="portfolio-video" controls playsinline preload="metadata">
+            <source src="1000023390.mp4#t=0.5" type="video/mp4" />
+            Your browser does not support video playback.
+          </video>
+        </div>
+        <div class="video-body">
+          <div>
+            <span class="video-tag">Reels & Scripts</span>
+            <h3>The SPARK Formula for Viral Videos</h3>
+            <p>High-retention breakdown of the 5-step SPARK scriptwriting framework featuring strong hooks, sharp pacing, and crisp typography.</p>
+          </div>
+          <a href="https://www.instagram.com/dps_creation10?dmpr=bjdiM3AxbTlxNDZ5" target="_blank" class="video-link">View on Instagram →</a>
+        </div>
+      </div>
+
+      <!-- VIDEO 2: 1000024796.mp4 -->
+      <div class="video-card" data-category="ai">
+        <div class="video-frame">
+          <span class="video-badge">02 • 0:38</span>
+          <video class="portfolio-video" controls playsinline preload="metadata">
+            <source src="1000024796.mp4#t=0.5" type="video/mp4" />
+            Your browser does not support video playback.
+          </video>
+        </div>
+        <div class="video-body">
+          <div>
+            <span class="video-tag">AI Workflows</span>
+            <h3>Editable Thumbnail & Design Trick</h3>
+            <p>Fast-paced AI + Canva workflow tutorial showing how to turn any static design or thumbnail into an editable template.</p>
+          </div>
+          <a href="https://www.instagram.com/dps_creation10?dmpr=bjdiM3AxbTlxNDZ5" target="_blank" class="video-link">View on Instagram →</a>
+        </div>
+      </div>
+
+      <!-- VIDEO 3: 1000023177.mp4 -->
+      <div class="video-card" data-category="design">
+        <div class="video-frame">
+          <span class="video-badge">03 • 0:34</span>
+          <video class="portfolio-video" controls playsinline preload="metadata">
+            <source src="1000023177.mp4#t=0.5" type="video/mp4" />
+            Your browser does not support video playback.
+          </video>
+        </div>
+        <div class="video-body">
+          <div>
+            <span class="video-tag">Design & Covers</span>
+            <h3>Premium Reel Covers in 10 Seconds</h3>
+            <p>Clean visual tutorial on crafting professional Instagram Reel covers with custom creator branding and AI prompts.</p>
+          </div>
+          <a href="https://www.instagram.com/dps_creation10?dmpr=bjdiM3AxbTlxNDZ5" target="_blank" class="video-link">View on Instagram →</a>
+        </div>
+      </div>
+
+      <!-- VIDEO 4: 1000023543.mp4 -->
+      <div class="video-card" data-category="ai">
+        <div class="video-frame">
+          <span class="video-badge">04 • 0:22</span>
+          <video class="portfolio-video" controls playsinline preload="metadata">
+            <source src="1000023543.mp4#t=0.5" type="video/mp4" />
+            Your browser does not support video playback.
+          </video>
+        </div>
+        <div class="video-body">
+          <div>
+            <span class="video-tag">AI Workflows</span>
+            <h3>Scene-by-Scene B-Roll Generator</h3>
+            <p>Snappy short-form edit demonstrating an automated AI prompting method to generate B-roll visuals for every script line.</p>
+          </div>
+          <a href="https://www.instagram.com/dps_creation10?dmpr=bjdiM3AxbTlxNDZ5" target="_blank" class="video-link">View on Instagram →</a>
+        </div>
+      </div>
+    </div>
+
+    <div style="text-align: center; margin-top: 34px;">
+      <a href="https://www.instagram.com/dps_creation10?dmpr=bjdiM3AxbTlxNDZ5" target="_blank" class="btn btn-purple-outline">Explore More on @dps_creation10 →</a>
+    </div>
+  </section>
+
+  <!-- SERVICES SECTION -->
+  <div class="section-tint">
+    <section id="services">
+      <div class="section-title">
+        <span>Services</span>
+        <h2>What I Can Create For You</h2>
+        <p>Clean pacing, crisp audio mixing, and eye-catching visuals built for modern short-form algorithms.</p>
+      </div>
+
+      <div class="services-grid">
+        <div class="service-card">
+          <h3>Instagram Reels & YT Shorts</h3>
+          <p>Strong 3-second opening hooks, seamless jump cuts, trending captions, and sound design engineered to boost watch time.</p>
+        </div>
+        <div class="service-card">
+          <h3>Motion Graphics & Typography</h3>
+          <p>Custom kinetic typography, clean overlays, smooth keyframing, and sharp visual hierarchy for brand and creator videos.</p>
+        </div>
+        <div class="service-card">
+          <h3>AI-Assisted Video Production</h3>
+          <p>Concept-to-final-export production combining custom AI visuals, B-roll generation, and engaging narrative flow.</p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- SKILLS SECTION -->
+  <section id="skills">
+    <div class="section-title">
+      <span>Core Skills</span>
+      <h2>Editing Style & Workflow</h2>
+      <p>Every project focuses on clean pacing, audio clarity, and high audience retention.</p>
+    </div>
+
+    <div class="skills-wrap">
+      <div class="skill-pill">Short-Form Video Editing</div>
+      <div class="skill-pill">Kinetic Typography</div>
+      <div class="skill-pill">Motion Graphics</div>
+      <div class="skill-pill">Sound Design & SFX</div>
+      <div class="skill-pill">Hook & Retention Editing</div>
+      <div class="skill-pill">Reel Cover & Thumbnail Design</div>
+      <div class="skill-pill">AI Video Workflows</div>
+    </div>
+  </section>
+
+  <!-- CONTACT SECTION -->
+  <div class="section-tint">
+    <section id="contact">
+      <div class="section-title">
+        <span>Hire Me</span>
+        <h2>Start Your Next Project</h2>
+        <p>Fill out your name, phone number, and project details below—hitting submit sends your inquiry straight to my WhatsApp.</p>
+      </div>
+
+      <div class="contact-wrapper">
+        <!-- Direct Links Card -->
+        <div class="contact-info">
+          <h3>Let's Connect Directly</h3>
+          <p>Need a quick quote or want to discuss a custom editing package? Reach out instantly on Instagram DM or WhatsApp.</p>
+
+          <div class="direct-links">
+            <a href="https://ig.me/m/dps_creation10" target="_blank" class="direct-btn">
+              <span>Direct Instagram Message (DM)</span>
+              <span>→</span>
+            </a>
+            <a href="https://www.instagram.com/dps_creation10?dmpr=bjdiM3AxbTlxNDZ5" target="_blank" class="direct-btn">
+              <span>Instagram Profile (@dps_creation10)</span>
+              <span>→</span>
+            </a>
+            <a href="https://wa.me/919711594647?text=Hi%20DPS%20Creation%2C%20I%20would%20like%20to%20discuss%20a%20video%20editing%20project." target="_blank" class="direct-btn">
+              <span>WhatsApp (+91 97115 94647)</span>
+              <span>→</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- WhatsApp Inquiry Form -->
+        <div class="contact-form-box">
+          <form id="whatsappForm">
+            <div class="form-group">
+              <label for="clientName">Full Name *</label>
+              <input type="text" id="clientName" placeholder="Enter your full name" required />
+            </div>
+
+            <div class="form-group">
+              <label for="clientPhone">Phone / WhatsApp Number *</label>
+              <input type="tel" id="clientPhone" placeholder="e.g. +91 98765 43210" required />
+            </div>
+
+            <div class="form-group">
+              <label for="projectType">Project Type *</label>
+              <select id="projectType" required>
+                <option value="Instagram Reel Edit">Instagram Reel Edit</option>
+                <option value="YouTube Shorts Edit">YouTube Shorts Edit</option>
+                <option value="Motion Graphics & Typography">Motion Graphics & Typography</option>
+                <option value="AI Storytelling Video">AI Storytelling Video</option>
+                <option value="Monthly Editing Package">Monthly Editing Package</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="clientMessage">Project Details *</label>
+              <textarea id="clientMessage" rows="3" placeholder="Share your video length, editing style, or deadline..." required></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary submit-btn">
+              Submit & Send on WhatsApp →
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- FLOATING QUICK BUTTONS -->
+  <div class="floating-actions">
+    <a href="https://ig.me/m/dps_creation10" target="_blank" class="float-btn float-ig">Instagram DM</a>
+    <a href="https://wa.me/919711594647?text=Hi%20DPS%20Creation%2C%20I%20am%20interested%20in%20your%20video%20editing%20services." target="_blank" class="float-btn float-wa">WhatsApp</a>
+  </div>
+
+  <footer>
+    © 2026 DPS Creation (@dps_creation10). All rights reserved.
+  </footer>
+
+  <script>
+    // Mobile Menu Toggle
+    const menuBtn = document.getElementById("menuBtn");
+    const navMenu = document.getElementById("navMenu");
+    menuBtn.addEventListener("click", () => {
+      navMenu.classList.toggle("show");
+    });
+
+    navMenu.querySelectorAll("a").forEach(link => {
+      link.addEventListener("click", () => navMenu.classList.remove("show"));
+    });
+
+    // Profile Image Fallback if image file is not in the same folder
+    const profileImg = document.getElementById("profileImg");
+    const avatarFallback = document.getElementById("avatarFallback");
+    profileImg.addEventListener("error", () => {
+      profileImg.style.display = "none";
+      avatarFallback.style.display = "flex";
+    });
+
+    // Pause other videos when one starts playing
+    const videos = document.querySelectorAll(".portfolio-video");
+    videos.forEach(video => {
+      video.addEventListener("play", () => {
+        videos.forEach(other => {
+          if (other !== video) other.pause();
+        });
+      });
+    });
+
+    // Portfolio Category Filter
+    const filterBtns = document.querySelectorAll(".filter-btn");
+    const videoCards = document.querySelectorAll(".video-card");
+
+    filterBtns.forEach(btn => {
+      btn.addEventListener("click", () => {
+        filterBtns.forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+
+        const category = btn.getAttribute("data-filter");
+        videoCards.forEach(card => {
+          const match = category === "all" || card.getAttribute("data-category") === category;
+          card.style.display = match ? "flex" : "none";
+          if (!match) {
+            const vid = card.querySelector("video");
+            if (vid) vid.pause();
+          }
+        });
+      });
+    });
+
+    // WhatsApp Form Submission (+91 9711594647)
+    document.getElementById("whatsappForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+
+      const whatsappNumber = "919711594647";
+      const name = document.getElementById("clientName").value.trim();
+      const phone = document.getElementById("clientPhone").value.trim();
+      const projectType = document.getElementById("projectType").value;
+      const details = document.getElementById("clientMessage").value.trim();
+
+      const message =
+        `Hello DPS Creation! New Video Editing Inquiry:\n\n` +
+        `Name: ${name}\n` +
+        `Phone: ${phone}\n` +
+        `Project Type: ${projectType}\n` +
+        `Details: ${details}`;
+
+      const waUrl = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
+      window.open(waUrl, "_blank");
+    });
+  </script>
+</body>
+</html>
